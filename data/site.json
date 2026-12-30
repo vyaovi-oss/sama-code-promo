@@ -1,0 +1,54 @@
+{
+ "maj": "2026-12-30",
+ "pronos": [
+  {"date":"2027-01-02","heure":"15:00","competition":"Premier League","match":"Arsenal – Ipswich Town","choix":"Victoire Arsenal","analyse":"Avant les matchs du 30 décembre, Arsenal est leader avec 38 points en 17 matchs et une seule défaite. Les Gunners n'ont encaissé que 15 buts. À domicile, ils partent favoris.","resultat":"","score":""},
+  {"date":"2027-01-02","heure":"17:30","competition":"Premier League","match":"Bournemouth – Aston Villa","choix":"Aston Villa ou match nul","analyse":"Villa n'a perdu que 3 de ses 17 premiers matchs et Nicolas Jackson en est à 10 buts en championnat. À l'extérieur, la double chance limite le risque.","resultat":"","score":""},
+  {"date":"2027-01-03","heure":"16:30","competition":"Premier League","match":"Manchester City – Tottenham","choix":"Victoire Manchester City","analyse":"City, le club d'Iliman Ndiaye, est deuxième avec 35 points et 34 buts marqués en 18 matchs. Son attaque peut faire la différence devant son public.","resultat":"","score":""}
+ ],
+ "lions": [
+  {"date":"2027-03-28","heure":"","match":"Sénégal – Éthiopie","competition":"Éliminatoires CAN 2027 (date à confirmer)","score":""},
+  {"date":"2027-03-24","heure":"17:00","match":"Mozambique – Sénégal","competition":"Éliminatoires CAN 2027","score":""},
+  {"date":"2026-11-16","heure":"","match":"Soudan – Sénégal","competition":"Éliminatoires CAN 2027","score":"2-4"},
+  {"date":"2026-11-12","heure":"","match":"Sénégal – Soudan","competition":"Éliminatoires CAN 2027","score":"4-1"},
+  {"date":"2026-09-29","heure":"","match":"Éthiopie – Sénégal","competition":"Éliminatoires CAN 2027","score":"0-1"},
+  {"date":"2026-09-25","heure":"","match":"Sénégal – Mozambique","competition":"Éliminatoires CAN 2027","score":"1-1"}
+ ],
+ "groupe": [
+  {"equipe":"Sénégal","v":3,"n":1,"d":0,"bp":10,"bc":4},
+  {"equipe":"Mozambique","v":2,"n":1,"d":1,"bp":6,"bc":3},
+  {"equipe":"Soudan","v":1,"n":0,"d":3,"bp":5,"bc":12},
+  {"equipe":"Éthiopie","v":1,"n":0,"d":3,"bp":1,"bc":3}
+ ],
+ "ligue1": [
+  {"equipe":"Jaraaf","v":6,"n":4,"d":1,"bp":11,"bc":4},
+  {"equipe":"AS Pikine","v":5,"n":4,"d":2,"bp":12,"bc":10},
+  {"equipe":"Génération Foot","v":5,"n":3,"d":3,"bp":13,"bc":8},
+  {"equipe":"Diambars","v":4,"n":6,"d":1,"bp":9,"bc":4},
+  {"equipe":"US Gorée","v":5,"n":3,"d":3,"bp":10,"bc":7},
+  {"equipe":"Guédiawaye FC","v":4,"n":5,"d":2,"bp":10,"bc":9},
+  {"equipe":"AJEL","v":4,"n":5,"d":2,"bp":10,"bc":9},
+  {"equipe":"HLM","v":4,"n":4,"d":3,"bp":14,"bc":13},
+  {"equipe":"Wally Daan","v":3,"n":6,"d":2,"bp":12,"bc":9},
+  {"equipe":"Essamaye FC","v":3,"n":5,"d":3,"bp":6,"bc":5},
+  {"equipe":"Dakar Sacré-Cœur","v":2,"n":7,"d":2,"bp":11,"bc":10},
+  {"equipe":"Teungueth FC","v":1,"n":7,"d":3,"bp":7,"bc":9},
+  {"equipe":"US Ouakam","v":3,"n":0,"d":8,"bp":8,"bc":15},
+  {"equipe":"Stade de Mbour","v":1,"n":5,"d":5,"bp":4,"bc":10},
+  {"equipe":"La Linguère","v":2,"n":2,"d":7,"bp":5,"bc":12},
+  {"equipe":"Casa Sports","v":1,"n":4,"d":6,"bp":5,"bc":13}
+ ],
+ "ligue1_matchs": [
+  {"date":"2027-01-02","heure":"16:30","match":"Essamaye FC – Jaraaf","competition":"Ligue 1","score":""},
+  {"date":"2027-01-16","heure":"","match":"AS Pikine – Jaraaf","competition":"Ligue 1, 14e journée","score":""}
+ ],
+ "europe": [
+  {"joueur":"Nicolas Jackson","club":"Aston Villa","info":"10 buts en Premier League, dont un contre Leeds (2-0) le 26 décembre"},
+  {"joueur":"Iliman Ndiaye","club":"Manchester City","info":"Buteur contre Chelsea (3-3) à la mi-décembre"},
+  {"joueur":"Ibrahim Mbaye","club":"Aston Villa","info":"Buteur avec les Lions contre le Soudan (4-1) le 12 novembre"},
+  {"joueur":"Boulaye Dia","club":"Rennes","info":"Doublé contre Auxerre (4-1) en octobre"},
+  {"joueur":"Ismaïla Sarr","club":"Crystal Palace","info":"Absent sur blessure le week-end du 1er novembre"},
+  {"joueur":"Mamadou Sarr","club":"Real Sociedad","info":"Titulaire à Bilbao le week-end du 1er novembre"},
+  {"joueur":"Pape Demba Diop","club":"Strasbourg","info":"Battu par Nice (2-1) en octobre"},
+  {"joueur":"Yehvann Diouf","club":"Nice","info":"Vainqueur de Strasbourg (2-1) en octobre"}
+ ]
+}

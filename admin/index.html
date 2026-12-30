@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Tableau de bord | Sama Code Promo</title>
+<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/icone.svg">
+<style>
+body{background:var(--voile)}.z{max-width:900px;margin:0 auto;padding:28px 20px 120px}.k{background:#fff;border:1px solid var(--trait);border-radius:6px;padding:22px;margin-top:18px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}input,select,textarea{width:100%;font:400 1rem Archivo,Arial;padding:10px;border:1px solid #8c9a92;border-radius:4px;background:#fff;color:var(--encre)}textarea{min-height:90px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g .w{grid-column:1/-1}@media(max-width:600px){.g{grid-template-columns:1fr}}
+.o{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.o button{background:#fff;border:1px solid var(--trait);border-radius:4px;padding:10px 14px;font:600 .95rem Archivo,Arial;color:var(--encre);cursor:pointer}.o button.on{background:var(--vert-n);color:#fff}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--trait);padding:10px 0}.r div{display:flex;gap:8px;flex-shrink:0}.r button{border:1px solid var(--trait);background:#fff;border-radius:4px;padding:7px 11px;font:500 .9rem Archivo,Arial;color:var(--encre);cursor:pointer}
+.f{position:fixed;inset:auto 0 0;background:var(--vert-n);color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}[hidden]{display:none!important}
+</style></head><body><div class="z"><h1 style="font-size:1.8rem">Tableau de bord</h1>
+<form class="k" id="co"><label for="cle">Clé GitHub</label><input id="cle" type="password" autocomplete="off" required><p class="mini" style="margin:8px 0 14px">La clé reste seulement dans ce navigateur. N'utilise ce panneau que sur ton propre ordinateur.</p><button class="b b-v">Se connecter</button> <span id="m1" role="status"></span></form>
+<div id="ap" hidden><div class="o" id="on"></div><form class="k" id="fo"></form><div class="k" id="li"></div></div></div>
+<div class="f" id="ba" hidden><span id="m2" role="status">Rien à publier</span><button class="b b-j" id="pu" type="button">Mettre en ligne</button></div>
+<script>
+var DEPOT="vyaovi-oss/sama-code-promo", FICHIER="data/site.json", CLE="cle_sama";
+var N={t:"number",min:0};
+var R={
+ pronos:{nom:"Pronos",tete:1,titre:function(x){return x.date+" · "+x.match+" → "+x.choix+(x.resultat?" ("+x.resultat+")":"")},ch:[["date","Date",{t:"date",q:1}],["heure","Heure de Dakar",{t:"time"}],["competition","Compétition",{s:["Premier League","Ligue 1 française","Ligue des champions","Éliminatoires CAN 2027","CAN 2027","Ligue 1 sénégalaise","Liga","Serie A","Bundesliga","Coupe"]}],["match","Match (Équipe A – Équipe B)",{q:1}],["choix","Notre choix",{q:1,w:1}],["analyse","Analyse (2 ou 3 phrases vérifiées)",{t:"area",q:1,w:1}],["resultat","Résultat du prono (après le match)",{s:["","Gagné","Perdu","Annulé"]}],["score","Score final",{}]]},
+ lions:{nom:"Matchs des Lions",tete:1,titre:function(x){return x.date+" · "+x.match+" "+(x.score||"(à venir)")},ch:[["date","Date",{t:"date",q:1}],["heure","Heure de Dakar",{t:"time"}],["match","Match",{q:1}],["competition","Compétition",{q:1}],["score","Score (vide si à venir)",{}]]},
+ groupe:{nom:"Groupe J",cl:1},
+ europe:{nom:"Sénégalais en Europe",titre:function(x){return x.joueur+" · "+x.club+" · "+x.info},ch:[["joueur","Joueur",{q:1}],["club","Club",{q:1}],["info","Dernière info (avec la date)",{q:1,w:1}]]},
+ ligue1:{nom:"Classement Ligue 1",cl:1},
+ ligue1_matchs:{nom:"Matchs Ligue 1",tete:1,titre:function(x){return x.date+" · "+x.match+" "+(x.score||"(à venir)")},ch:[["date","Date",{t:"date",q:1}],["heure","Heure",{t:"time"}],["match","Match",{q:1}],["competition","Journée",{q:1}],["score","Score (vide si à venir)",{}]]}
+};
+Object.keys(R).forEach(function(k){if(R[k].cl){R[k].titre=function(x){var j=+x.v+ +x.n+ +x.d;return x.equipe+" · "+(x.v*3+ +x.n)+" pts en "+j+" matchs"};R[k].ch=[["equipe","Équipe",{q:1,w:1}],["v","Victoires",N],["n","Nuls",N],["d","Défaites",N],["bp","Buts pour",N],["bc","Buts contre",N]]}});
+var $=function(i){return document.getElementById(i)},D,sha,rub="pronos",ed=-1,sale=false;
+var h=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})};
+var enB64=function(s){var b=new TextEncoder().encode(s),r="";b.forEach(function(c){r+=String.fromCharCode(c)});return btoa(r)};
+var deB64=function(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),function(c){return c.charCodeAt(0)}))};
+function api(m,b){return fetch("https://api.github.com/repos/"+DEPOT+"/contents/"+FICHIER+(m==="GET"?"?t="+Date.now():""),{method:m,cache:"no-store",headers:{Authorization:"Bearer "+$("cle").value.trim(),Accept:"application/vnd.github+json"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(r.status===401?"clé refusée ou expirée":r.status===404?"dépôt introuvable, ou clé sans accès à sama-code-promo":r.status===403?"la clé n'a pas le droit d'écrire (Contents : Read and write)":r.status===409?"le fichier a changé ailleurs, recharge la page":j.message);return j})})}
+try{$("cle").value=localStorage.getItem(CLE)||""}catch(e){}
+$("co").onsubmit=function(ev){ev.preventDefault();$("m1").textContent="Connexion…";api("GET").then(function(j){D=JSON.parse(deB64(j.content));sha=j.sha;try{localStorage.setItem(CLE,$("cle").value.trim())}catch(e){}$("co").hidden=true;$("ap").hidden=$("ba").hidden=false;voir()}).catch(function(e){$("m1").textContent="Erreur : "+e.message})};
+function touche(t){sale=true;$("m2").textContent=t+" Pense à mettre en ligne."}
+function voir(){
+ var r=R[rub],x=ed>=0?D[rub][ed]:{};
+ $("on").innerHTML=Object.keys(R).map(function(k){return'<button type="button" class="'+(k===rub?"on":"")+'" data-k="'+k+'">'+R[k].nom+"</button>"}).join("");
+ $("on").querySelectorAll("button").forEach(function(b){b.onclick=function(){rub=b.dataset.k;ed=-1;voir()}});
+ $("fo").innerHTML='<h2 style="font-size:1.25rem;margin-bottom:16px">'+(ed>=0?"Modifier":"Ajouter")+'</h2><div class="g">'+r.ch.map(function(c){var o=c[2],a='id="c_'+c[0]+'" name="'+c[0]+'"'+(o.q?" required":""),v=x[c[0]];
+  return'<div class="'+(o.w?"w":"")+'"><label for="c_'+c[0]+'">'+c[1]+"</label>"+(o.s?"<select "+a+">"+o.s.concat(v&&o.s.indexOf(v)<0?[v]:[]).map(function(s){return"<option"+(s===(v||"")?" selected":"")+">"+h(s)+"</option>"}).join("")+"</select>":o.t==="area"?"<textarea "+a+">"+h(v)+"</textarea>":"<input "+a+' type="'+(o.t||"text")+'"'+(o.min===0?' min="0"':"")+' value="'+h(v==null&&o.min===0?0:v)+'">')+"</div>"}).join("")+'</div><p style="margin:18px 0 0"><button class="b b-v">'+(ed>=0?"Enregistrer":"Ajouter")+"</button>"+(ed>=0?' <button class="b b-c" type="button" id="an">Annuler</button>':"")+"</p>";
+ if($("an"))$("an").onclick=function(){ed=-1;voir()};
+ $("li").innerHTML=D[rub].map(function(y,i){return'<div class="r"><span>'+h(r.titre(y))+'</span><div><button type="button" data-e="'+i+'">Modifier</button><button type="button" data-s="'+i+'">Supprimer</button></div></div>'}).join("")||"Rien pour l'instant.";
+ $("li").querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){ed=+b.dataset.e;voir();$("fo").scrollIntoView({block:"center"})}});
+ $("li").querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){if(confirm("Supprimer cette ligne ?")){D[rub].splice(+b.dataset.s,1);ed=-1;voir();touche("Ligne supprimée.")}}});
+}
+$("fo").onsubmit=function(ev){ev.preventDefault();var o={};R[rub].ch.forEach(function(c){var v=$("fo").elements[c[0]].value.trim();o[c[0]]=c[2].t==="number"?+v:v});
+ if(ed>=0)D[rub][ed]=o;else if(R[rub].tete)D[rub].unshift(o);else D[rub].push(o);var m=ed>=0?"Modifié.":"Ajouté.";ed=-1;voir();touche(m)};
+$("pu").onclick=function(){if(!sale){$("m2").textContent="Rien à publier";return}var b=this;b.disabled=true;$("m2").textContent="Publication…";D.maj=new Date().toISOString().slice(0,10);
+ api("PUT",{message:"Mise à jour depuis le tableau de bord",content:enB64(JSON.stringify(D,null,1)),sha:sha}).then(function(j){sha=j.content.sha;sale=false;$("m2").textContent="Publié. Le site sera à jour dans une minute environ."}).catch(function(e){$("m2").textContent="Erreur : "+e.message}).then(function(){b.disabled=false})};
+addEventListener("beforeunload",function(e){if(sale){e.preventDefault();e.returnValue=""}});
+</script></body></html>
