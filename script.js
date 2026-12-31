@@ -4,7 +4,7 @@
 var CONFIG = {
   code: "FAPRONO",          // code promo 1xBet
   lien: "https://reffpa.com/L?tag=d_6563609m_14241c_&site=6563609&ad=14241",  // lien affilié de sama-code-promo.pro
-  googleId: "",             // ID Google : G-XXXXXXX ou GTM-XXXXXXX (vide = pas de statistiques)
+  googleId: "G-NSWH98QL9E",             // ID Google : G-XXXXXXX ou GTM-XXXXXXX (vide = pas de statistiques)
   banniereOrdi: "",         // ex. "/img/banniere-ordi.gif" (vide = pas de bannière)
   banniereMobile: "",       // ex. "/img/banniere-mobile.gif"
   whatsapp: ""              // lien de la chaîne WhatsApp (vide = bouton caché)
