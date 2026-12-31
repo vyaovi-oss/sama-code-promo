@@ -5,8 +5,8 @@ var CONFIG = {
   code: "FAPRONO",          // code promo 1xBet
   lien: "https://reffpa.com/L?tag=d_6563609m_14241c_&site=6563609&ad=14241",  // lien affilié de sama-code-promo.pro
   googleId: "G-NSWH98QL9E",             // ID Google : G-XXXXXXX ou GTM-XXXXXXX (vide = pas de statistiques)
-  banniereOrdi: "",         // ex. "/img/banniere-ordi.gif" (vide = pas de bannière)
-  banniereMobile: "",       // ex. "/img/banniere-mobile.gif"
+  banniereOrdi: "/img/sama-1xbet-bande.jpg",         // ex. "/img/banniere-ordi.gif" (vide = pas de bannière)
+  banniereMobile: "/img/sama-1xbet-carre.jpg",       // ex. "/img/banniere-mobile.gif"
   whatsapp: "https://whatsapp.com/channel/0029Vb8ndj9GufIrQJ6QW42e"              // lien de la chaîne WhatsApp (vide = bouton caché)
 };
 /* ========================================================= */
@@ -43,7 +43,7 @@ var CONFIG = {
     });
   });
   if (CONFIG.banniereOrdi && CONFIG.banniereMobile) $(".pub").forEach(function (z) {
-    z.innerHTML = '<a><picture><source media="(max-width:760px)" srcset="' + e(CONFIG.banniereMobile) + '"><img loading="lazy" src="' + e(CONFIG.banniereOrdi) + '" alt="Publicité 1xBet Sénégal"></picture></a><span class="mini">Publicité, 18 ans et plus</span>';
+    z.innerHTML = '<a><picture><source media="(max-width:760px)" srcset="' + e(CONFIG.banniereMobile) + '"><img loading="lazy" src="' + e(CONFIG.banniereOrdi) + '" alt="Code promo 1xBet Sénégal ' + e(CONFIG.code) + '"></picture></a><span class="mini">Publicité, 18 ans et plus</span>';
     lier(z.querySelector("a"), "clic_banniere");
     z.querySelector("img").onerror = function () { z.innerHTML = ""; };
   });
