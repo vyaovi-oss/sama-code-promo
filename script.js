@@ -7,7 +7,7 @@ var CONFIG = {
   googleId: "G-NSWH98QL9E",             // ID Google : G-XXXXXXX ou GTM-XXXXXXX (vide = pas de statistiques)
   banniereOrdi: "",         // ex. "/img/banniere-ordi.gif" (vide = pas de bannière)
   banniereMobile: "",       // ex. "/img/banniere-mobile.gif"
-  whatsapp: ""              // lien de la chaîne WhatsApp (vide = bouton caché)
+  whatsapp: "https://whatsapp.com/channel/0029Vb8ndj9GufIrQJ6QW42e"              // lien de la chaîne WhatsApp (vide = bouton caché)
 };
 /* ========================================================= */
 (function () {
@@ -47,10 +47,20 @@ var CONFIG = {
     lier(z.querySelector("a"), "clic_banniere");
     z.querySelector("img").onerror = function () { z.innerHTML = ""; };
   });
-  if (CONFIG.whatsapp) $("[data-wa]").forEach(function (z) {
-    z.innerHTML = '<a class="b b-c wa" target="_blank" rel="noopener" href="' + e(CONFIG.whatsapp) + '">Suivre la chaîne WhatsApp</a>';
-    z.firstChild.addEventListener("click", function () { stat("clic_whatsapp"); });
-  });
+  if (CONFIG.whatsapp) {
+    // Bandeau au-dessus du pied de page, sur toutes les pages
+    var pied = document.querySelector(".pied");
+    if (pied) {
+      var bande = document.createElement("section");
+      bande.className = "bande"; bande.innerHTML = '<div class="l"><div><h2>Les pronos sur ton WhatsApp</h2><p>Suis Football Afrik, notre chaîne gratuite. Ton numéro reste caché des autres abonnés.</p></div><div data-wa></div></div>';
+      pied.parentNode.insertBefore(bande, pied);
+    }
+    var ico = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.8 5c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.2-.3-.5-.4z"/></svg>';
+    $("[data-wa]").forEach(function (z) {
+      z.innerHTML = '<a class="b wa" target="_blank" rel="noopener" href="' + e(CONFIG.whatsapp) + '">' + ico + "Suivre la chaîne WhatsApp</a>";
+      z.firstChild.addEventListener("click", function () { stat("clic_whatsapp"); });
+    });
+  }
   var m = document.querySelector(".mn");
   if (m) m.addEventListener("click", function () { m.setAttribute("aria-expanded", document.querySelector(".tete").classList.toggle("ouvert")); });
 
