@@ -42,6 +42,14 @@ var CONFIG = {
       stat("copie_code");
     });
   });
+  // Bannière au milieu de chaque article de blog
+  if (/^\/blog\/[^\/]+\//.test(location.pathname) && !document.querySelector(".pub")) {
+    var titres = $(".tx > h2");
+    if (titres.length > 2) {
+      var pub = document.createElement("div"); pub.className = "pub";
+      titres[2].parentNode.insertBefore(pub, titres[2]);
+    }
+  }
   if (CONFIG.banniereOrdi && CONFIG.banniereMobile) $(".pub").forEach(function (z) {
     z.innerHTML = '<a><picture><source media="(max-width:760px)" srcset="' + e(CONFIG.banniereMobile) + '"><img loading="lazy" src="' + e(CONFIG.banniereOrdi) + '" alt="Code promo 1xBet Sénégal ' + e(CONFIG.code) + '"></picture></a><span class="mini">Publicité, 18 ans et plus</span>';
     lier(z.querySelector("a"), "clic_banniere");
